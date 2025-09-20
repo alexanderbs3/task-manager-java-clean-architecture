@@ -20,13 +20,35 @@ public final class TaskController {
 
     public String createTask(String jsonRequest) {
         try {
+            System.out.println("[DEBUG] 1. JSON recebido: " + jsonRequest);
+            
+            // Testar deserialização JSON
             TaskRequest request = objectMapper.readValue(jsonRequest, TaskRequest.class);
+            System.out.println("[DEBUG] 2. TaskRequest criado: " + request);
+            
+            // Testar use case
             TaskResponse response = taskUseCase.createTask(request);
-            return objectMapper.writeValueAsString(response);
+            System.out.println("[DEBUG] 3. TaskResponse criado: " + response);
+            
+            // Testar serialização de resposta
+            String jsonResponse = objectMapper.writeValueAsString(response);
+            System.out.println("[DEBUG] 4. JSON response: " + jsonResponse);
+            
+            return jsonResponse;
+            
         } catch (DomainException e) {
+            System.out.println("[ERROR] DomainException: " + e.getMessage());
+            e.printStackTrace();
             return createErrorResponse("DOMAIN_ERROR", e.getMessage());
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            System.out.println("[ERROR] JSON Error: " + e.getMessage());
+            e.printStackTrace();
+            return createErrorResponse("JSON_ERROR", e.getMessage());
         } catch (Exception e) {
-            return createErrorResponse("INTERNAL_ERROR", "Failed to create task");
+            System.out.println("[ERROR] Exception geral: " + e.getClass().getSimpleName());
+            System.out.println("[ERROR] Mensagem: " + e.getMessage());
+            e.printStackTrace();
+            return createErrorResponse("INTERNAL_ERROR", "Failed to create task: " + e.getMessage());
         }
     }
 
@@ -77,5 +99,4 @@ public final class TaskController {
     private String createErrorResponse(String errorCode, String message) {
         return String.format("{\"error\":\"%s\",\"message\":\"%s\"}", errorCode, message);
     }
-
 }
