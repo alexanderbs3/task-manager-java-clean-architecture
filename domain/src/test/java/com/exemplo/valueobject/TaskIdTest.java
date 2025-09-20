@@ -39,7 +39,7 @@ class TaskIdTest {
     }
 
     @Test
-    @DisplayName("Should be equal when same value")
+    @DisplayName("Should be equal when same value")  
     void shouldBeEqualWhenSameValue() {
         String value = "same-id";
         TaskId taskId1 = TaskId.of(value);

@@ -13,15 +13,12 @@ class TaskTest {
     @Test
     @DisplayName("Should create task with valid data")
     void shouldCreateTaskWithValidData() {
-        // Given
         TaskId taskId = TaskId.generate();
         String title = "Test Task";
         String description = "Test Description";
-
-        // When
+        
         Task task = new Task(taskId, title, description);
-
-        // Then
+        
         assertAll(
             () -> assertEquals(taskId, task.getId()),
             () -> assertEquals(title, task.getTitle()),
